@@ -17,6 +17,8 @@ Stream-First architecture where users are routed into three streams (Unsaved, Ne
 
 - Never cap FAQ answer height: long manuscript answers and Scripture references must remain fully readable on mobile and desktop. Use native disclosures or content-sized panels.
 
+- Preserve exact AWS object filenames and letter casing when wiring assets; verify delivery URLs rather than inferring filenames from book titles.
+
 ## 5. Conventions
 - Naming: `PascalCase.jsx` with co-located `PascalCase.css`.
 - Component Style: Functional components using Hooks, with explicit semantic HTML.

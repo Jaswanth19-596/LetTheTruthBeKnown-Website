@@ -13,6 +13,7 @@ import StopTracts from './pages/StopTracts';
 import Discipleship from './pages/Discipleship';
 import SalvationQuiz from './pages/SalvationQuiz';
 import Resources from './pages/Resources';
+import Books from './pages/Books';
 import About from './pages/About';
 import FAQs from './pages/FAQs';
 import Contact from './pages/Contact';
@@ -52,6 +53,7 @@ function App() {
               <Route path="/stop-tracts"     element={<StopTracts />} />
               <Route path="/discipleship"    element={<Discipleship />} />
               <Route path="/salvation-quiz"  element={<SalvationQuiz />} />
+              <Route path="/books"           element={<Books />} />
               <Route path="/resources"       element={<Resources />} />
               <Route path="/further-study"   element={<Resources furtherStudy />} />
               <Route path="/about"           element={<About />} />

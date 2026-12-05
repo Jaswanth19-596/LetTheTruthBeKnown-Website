@@ -1,0 +1,37 @@
+.books-page {
+  width: min(1040px, calc(100% - 48px));
+  margin-inline: auto;
+  padding-bottom: var(--spacing-2xl);
+  font-family: var(--font-family);
+}
+.books-intro { padding: 128px 0 var(--spacing-xl); }
+.books-intro h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: var(--spacing-md); }
+.books-intro p { max-width: 680px; }
+.books-note { font-size: var(--font-size-sm); margin-bottom: var(--spacing-lg); }
+.books-list { list-style: none; padding: 0; margin: 0; }
+.books-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) 0;
+  border-top: 1px solid var(--glass-border);
+}
+.books-entry:last-child { border-bottom: 1px solid var(--glass-border); }
+.books-cover { width: 100px; height: 140px; object-fit: contain; flex-shrink: 0; }
+.books-details { flex: 1; min-width: 0; }
+.books-details h2 { font-size: clamp(1.1rem, 3vw, 1.5rem); overflow-wrap: anywhere; }
+.books-details p { margin-top: var(--spacing-sm); }
+.books-actions { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); font-size: var(--font-size-sm); }
+.books-actions a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.books-actions .books-read { padding: var(--spacing-sm) var(--spacing-lg); border: 1px solid var(--gold); border-radius: var(--radius-md); background: var(--bg-secondary); color: var(--text-primary); text-decoration: none; }
+.books-actions .books-read:hover { background: var(--bg-tertiary); }
+.books-page :is(a, button, select):focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.books-intro .tts-controls-inline { position: static; flex-direction: row-reverse; flex-wrap: wrap; justify-content: flex-end; gap: var(--spacing-sm); margin-top: var(--spacing-md); z-index: auto; }
+.books-intro .tts-controls-inline :is(button, select) { font-family: var(--font-family); background: var(--bg-secondary); color: var(--text-primary); }
+@media (max-width: 600px) {
+  .books-page { width: calc(100% - 32px); }
+  .books-intro { padding-top: 104px; }
+  .books-entry { flex-wrap: wrap; gap: var(--spacing-md); }
+  .books-cover { width: 76px; height: 104px; }
+  .books-actions { flex-basis: 100%; flex-direction: row; justify-content: space-between; }
+}

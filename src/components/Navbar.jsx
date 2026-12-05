@@ -67,6 +67,7 @@ const Navbar = () => {
   ];
 
   const pastorLinks = [
+    { to: '/books', label: 'Books' },
     { to: '/further-study', label: 'Further Study' },
     { to: '/gospel-tracts', label: 'Gospel Tracts' },
     { to: '/stop-tracts', label: 'STOP Tracts' },
@@ -134,10 +135,13 @@ const Navbar = () => {
           {/* Pastor / Further Study — dropdown */}
           <div
             className={`nav-dropdown-wrap ${openDropdown === 'pastor' ? 'open' : ''}`}
+            onMouseEnter={() => setOpenDropdown('pastor')}
+            onMouseLeave={() => setOpenDropdown((current) => current === 'pastor' ? null : current)}
           >
             <button
               className={`nav-link nav-dropdown-trigger ${
                 isActive([
+                  '/books',
                   '/further-study',
                   '/gospel-tracts',
                   '/stop-tracts',

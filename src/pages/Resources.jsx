@@ -1,31 +1,12 @@
-import { useSearchParams } from 'react-router-dom';
-import { getAssetUrl } from '../config/assets';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import { useRateLimit } from '../context/RateLimitContext';
 import TextToSpeech from '../components/TextToSpeech';
+import { answerBooks, studyGuides } from '../data/books';
 import './Resources.css';
 
-const answerBooks = [
-    { title: 'Soul Winning & Discipleship', description: 'Comprehensive guide to evangelism.', pdf: getAssetUrl('downloads/answers/01-soul-winning-discipleship.pdf') },
-    { title: 'Proofs of Christ, The Bible, God', description: 'Apologetics and evidence for faith.', pdf: getAssetUrl('downloads/answers/02-proofs-of-christ.pdf') },
-    { title: 'Church Issues', description: 'Biblical answers to church questions.', pdf: getAssetUrl('downloads/answers/03-church-issues.pdf') },
-    { title: 'Christian Living', description: 'Practical guidance for daily life.', pdf: getAssetUrl('downloads/answers/04-christian-living.pdf') },
-    { title: 'False Doctrines Refuted', description: 'Biblical responses to false teachings.', pdf: getAssetUrl('downloads/answers/05-false-doctrines-refuted.pdf') },
-    { title: 'False Religions', description: 'Understanding world religions.', pdf: getAssetUrl('downloads/answers/06-false-religions.pdf') },
-    { title: 'Important Sermons', description: 'Essential sermon topics.', pdf: getAssetUrl('downloads/answers/07-important-sermons.pdf') },
-];
-
-const otherResources = [
-    { title: 'Lessons on Tongues', description: 'Eleven Bible-based lessons on tongues by Pastor Ted Speer.', image: '/covers/resources/books/lessons-on-tongues.png', pdf: getAssetUrl('downloads/resources/books/lessons-on-tongues.pdf') },
-    { title: 'ABCs of Christian Growth', description: 'Foundational principles.', image: '/covers/resources/books/abcs-of-christian-growth.png', pdf: getAssetUrl('downloads/resources/books/abcs-of-christian-growth.pdf') },
-    { title: 'ABCs of Christian Maturity', description: 'Advanced principles.', image: '/covers/resources/books/abcs-of-christian-maturity.png', pdf: getAssetUrl('downloads/resources/books/abcs-of-christian-maturity.pdf') },
-    { title: 'Know Your Bible Better', description: 'Study guide to Scripture.', image: '/covers/resources/books/know-your-bible-better.png', pdf: getAssetUrl('downloads/resources/books/know-your-bible-better.pdf') },
-    { title: 'Raising Prince', description: 'Biblical parenting.', image: '/covers/resources/books/raising-prince.png', pdf: getAssetUrl('downloads/resources/books/raising-prince.pdf') },
-];
-
-
 const categories = [
-  { id: 'answers', title: 'Answer Books', count: '7 volumes', heading: 'The Answer Book Series', description: 'Answers to questions about faith, doctrine, and Christian living.' },
-  { id: 'guides', title: 'Study Guides', count: '5 guides', heading: 'Study Guides', description: 'Materials for personal growth and ministry. Choose a subject you would like to explore.' },
+  { id: 'answers', title: 'Answer Books', count: `${answerBooks.length} volumes`, heading: 'The Answer Book Series', description: 'Answers to questions about faith, doctrine, and Christian living.' },
+  { id: 'guides', title: 'Study Guides', count: `${studyGuides.length} guides`, heading: 'Study Guides', description: 'Materials for personal growth and ministry. Choose a subject you would like to explore.' },
   { id: 'further', title: 'Further Study', count: 'Bible and college', heading: 'Further Study', description: 'Read the Bible online or explore further biblical education.' },
 ];
 
@@ -34,7 +15,7 @@ const Resources = ({ furtherStudy = false }) => {
   const defaultCategory = furtherStudy ? categories.find(({ id }) => id === 'further') : categories[0];
   const category = categories.find(({ id }) => id === searchParams.get('category')) || defaultCategory;
   const { checkAndRegister } = useRateLimit();
-  const books = category.id === 'answers' ? answerBooks : otherResources;
+  const books = { answers: answerBooks, guides: studyGuides }[category.id] || [];
 
   const selectCategory = (id) => {
     setSearchParams((params) => {
@@ -46,6 +27,8 @@ const Resources = ({ furtherStudy = false }) => {
   const checkPdfAccess = (event) => {
     if (!checkAndRegister('pdf_download')) event.preventDefault();
   };
+
+  if (searchParams.get('category') === 'books') return <Navigate to="/books" replace />;
 
   return (
     <div className="resources-page">
@@ -81,20 +64,25 @@ const Resources = ({ furtherStudy = false }) => {
           {category.id !== 'further' ? (
             <ul className="study-list">
               {books.map((book, index) => (
-                <li className={`study-row${book.image ? ' has-cover' : ''}`} key={book.pdf}>
+                <li className={`study-row${book.image ? ' has-cover' : ''}`} key={book.id || book.pdf}>
                   {book.image && <img className="study-cover" src={book.image} alt="" loading="lazy" />}
                   <div className="study-details">
                     {category.id === 'answers' && <span className="study-volume">Volume {index + 1}</span>}
                     <h3>{book.title}</h3>
-                    <p>{book.description}</p>
+                    {book.author && <p className="study-author">By {book.author}</p>}
+                    {book.description && <p>{book.description}</p>}
                   </div>
                   <div className="study-actions">
-                    <a className="study-read" href={book.pdf} target="_blank" rel="noopener noreferrer"
-                      onClick={checkPdfAccess} aria-label={`Read ${book.title} (PDF, opens in a new tab)`}>
-                      Read PDF <span aria-hidden="true">↗</span>
-                    </a>
-                    <a className="study-download" href={book.pdf} download onClick={checkPdfAccess}
-                      aria-label={`Download ${book.title} (PDF)`}>Download PDF</a>
+                    {book.pdf ? (
+                      <>
+                        <a className="study-read" href={book.pdf} target="_blank" rel="noopener noreferrer"
+                          onClick={checkPdfAccess} aria-label={`Read ${book.title} (PDF, opens in a new tab)`}>
+                          Read PDF <span aria-hidden="true">↗</span>
+                        </a>
+                        <a className="study-download" href={book.pdf} download onClick={checkPdfAccess}
+                          aria-label={`Download ${book.title} (PDF)`}>Download PDF</a>
+                      </>
+                    ) : <span className="study-pending">Available soon</span>}
                   </div>
                 </li>
               ))}

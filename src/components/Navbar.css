@@ -356,3 +356,10 @@
     font-size: 0.8rem;
   }
 }
+/* Keep the pointer inside the Pastor menu while crossing its visual gap. */
+.nav-dropdown::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0 auto;
+  height: 12px;
+}
