@@ -4,6 +4,7 @@
 :is(.gospel-tracts-page, .stop-tracts-page) .tract-intro { padding: 128px 0 36px; }
 :is(.gospel-tracts-page, .stop-tracts-page) .tract-intro h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.25; margin: 0 0 16px; letter-spacing: 0; }
 :is(.gospel-tracts-page, .stop-tracts-page) .tract-intro p { max-width: 680px; margin: 0; font-size: 1.05rem; line-height: 1.75; }
+:is(.gospel-tracts-page, .stop-tracts-page) .tract-intro p + p { margin-top: 16px; }
 :is(.gospel-tracts-page, .stop-tracts-page) .tract-library { padding-bottom: 48px; }
 :is(.gospel-tracts-page, .stop-tracts-page) .tract-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
 :is(.gospel-tracts-page, .stop-tracts-page) .tract-toolbar h2,

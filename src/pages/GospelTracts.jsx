@@ -207,6 +207,10 @@ const GospelTracts = () => {
           })}
         </ul>
 
+        <div className="tract-guidance">
+          <Link to="/stop-tracts" className="btn btn-primary">Forward to STOP tracts</Link>
+        </div>
+
         {/* <section className="tract-guidance" aria-labelledby="tract-guidance-title">
           <h2 id="tract-guidance-title">Sharing these tracts</h2>
           <p>Read together on a phone or use a printed copy. Invite the person to read each Scripture passage, listen to their understanding, and talk through their questions using the Bible.</p>

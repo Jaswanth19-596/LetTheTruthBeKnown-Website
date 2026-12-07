@@ -8,23 +8,38 @@ function IntroScreen({ onComplete }) {
   const videoRef = useRef(null);
   const audioRef = useRef(null);
   const finishingRef = useRef(false);
-  const fadeTimerRef = useRef(null);
+  const fadeFrameRef = useRef(null);
   const completeTimerRef = useRef(null);
 
-  useEffect(() => () => {
-    clearInterval(fadeTimerRef.current);
-    clearTimeout(completeTimerRef.current);
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      cancelAnimationFrame(fadeFrameRef.current);
+      clearTimeout(completeTimerRef.current);
+    };
   }, []);
 
   const handleTransition = () => {
     if (finishingRef.current) return;
     finishingRef.current = true;
     setIsFading(true);
-    fadeTimerRef.current = setInterval(() => {
-      if (audioRef.current) audioRef.current.volume = Math.max(0, audioRef.current.volume - 0.1);
-    }, 100);
+    // Continue from the current volume over the full visual transition.
+    // On natural completion this continues the preceding five-second fade;
+    // Skip and media errors use the same smooth 1.5-second handoff.
+    const startVolume = audioRef.current?.volume ?? 0;
+    const startedAt = performance.now();
+    const fadeAudio = (now) => {
+      const progress = Math.min(1, (now - startedAt) / 1500);
+      if (audioRef.current) audioRef.current.volume = startVolume * (1 - progress);
+      if (progress < 1) fadeFrameRef.current = requestAnimationFrame(fadeAudio);
+    };
+    fadeFrameRef.current = requestAnimationFrame(fadeAudio);
     completeTimerRef.current = setTimeout(() => {
-      clearInterval(fadeTimerRef.current);
+      cancelAnimationFrame(fadeFrameRef.current);
+      if (audioRef.current) audioRef.current.volume = 0;
       audioRef.current?.pause();
       videoRef.current?.pause();
       onComplete();

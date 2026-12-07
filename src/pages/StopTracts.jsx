@@ -96,6 +96,12 @@ const StopTracts = () => {
           language to read on your phone, download a copy, or print a booklet to
           share.
         </p>
+        <p>
+          These STOP tracts are shown in print format for printing a double-sided
+          pamphlet. They show, from left to right, page 4 and page 1, then below,
+          from left to right, page 2 and page 3. Start with page 1 and finish with
+          page 4.
+        </p>
       </header>
 
       <section className="tract-library" aria-label="STOP tracts by language">

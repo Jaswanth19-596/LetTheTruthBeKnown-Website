@@ -323,8 +323,10 @@
 }
 
 .thank-you-letter-body {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-family);
   font-size: clamp(1.0625rem, 2vw, 1.1875rem);
+  font-weight: 400;
+  color: var(--text-secondary);
   line-height: 1.85;
 }
 
@@ -332,27 +334,51 @@
   margin: 0 0 1.4em;
 }
 
+.thank-you-letter-body .thank-you-letter-lead {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.thank-you-letter-body strong {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.thank-you-letter-body .thank-you-letter-scripture {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
 .thank-you-letter-body blockquote {
   margin: 1.8em 0;
   padding-left: clamp(1rem, 3vw, 1.5rem);
-  border-left: 2px solid var(--glass-border);
+  border-left: 3px solid var(--gold);
 }
 
 .thank-you-letter-body blockquote p {
   margin: 0 0 0.65em;
+  font-size: clamp(1.125rem, 2.5vw, 1.3125rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--text-primary);
 }
 
 .thank-you-letter-body cite {
   display: block;
   font-family: var(--font-family);
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
   font-style: normal;
+  font-weight: 700;
   color: var(--text-secondary);
 }
 
 .thank-you-letter-signature {
   margin-top: 2.5rem;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-family);
   font-size: 1.0625rem;
   line-height: 1.7;
 }
@@ -363,6 +389,7 @@
 
 .thank-you-letter-signature .thank-you-letter-name {
   margin-top: 1rem;
+  font-family: var(--font-family-heading);
   font-size: 1.4rem;
   font-weight: 700;
 }
@@ -436,26 +463,27 @@
 }
 
 .thank-you-letter-content {
-  display: grid;
-  grid-template-rows: 0fr;
+  height: 0;
+  overflow: hidden;
   visibility: hidden;
-  /* Keep the ink visible as the lower roll gradually covers the page. */
-  transition: grid-template-rows 2400ms cubic-bezier(0.45, 0, 0.55, 1),
-    visibility 0s linear 2400ms;
+  /* One moving boundary drives both the paper edge and the ink reveal.
+     Keep text at its natural size and position behind the lower roll. */
+  transition: height 1800ms cubic-bezier(0.3, 0.15, 0.3, 1),
+    visibility 0s linear 1800ms;
 }
 
 .thank-you-letter.is-open .thank-you-letter-content {
-  grid-template-rows: 1fr;
+  height: var(--letter-height);
   visibility: visible;
   transition-delay: 0s;
 }
 
 .thank-you-letter-sheet {
-  min-height: 0;
-  overflow: hidden;
+  display: flow-root;
 }
 
 .thank-you-letter-inner {
+  display: flow-root;
   padding: 0 clamp(1.25rem, 3vw, 2.5rem) 2rem;
 }
 

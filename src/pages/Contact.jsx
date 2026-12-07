@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useScrollReveal } from '../hooks/useAnimations';
 import { useRateLimit } from '../context/RateLimitContext';
 import './Contact.css';
@@ -8,11 +8,23 @@ const Contact = () => {
   const { checkAndRegister } = useRateLimit();
 
   const [letterOpen, setLetterOpen] = useState(false);
+  const letterInnerRef = useRef(null);
+  const [letterHeight, setLetterHeight] = useState(0);
+
+  useEffect(() => {
+    const inner = letterInnerRef.current;
+    // Measure the full manuscript, even while the outer paper is rolled up.
+    // Font loading and responsive wrapping can both change its natural height.
+    const measureLetter = () => setLetterHeight(inner.getBoundingClientRect().height);
+    measureLetter();
+    const observer = new ResizeObserver(measureLetter);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, []);
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
     message: ''
   });
   const [status, setStatus] = useState({ submitting: false, submitted: false, error: null });
@@ -44,15 +56,14 @@ const Contact = () => {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          subject: formData.subject,
           message: formData.message,
-          _subject: `New Gospel Site Contact Message: ${formData.subject}`
+          _subject: 'New Gospel Site Contact Message'
         })
       });
 
       if (response.ok) {
         setStatus({ submitting: false, submitted: true, error: null });
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', message: '' });
       } else {
         throw new Error("Failed to send message. Please try again.");
       }
@@ -101,7 +112,7 @@ const Contact = () => {
                 <div className="contact-method">
                   <div className="method-details">
                     <h4>Ministry</h4>
-                    <p>Serving Africa & Beyond</p>
+                    <p>Serving Jesus Christ in Africa and beyond.</p>
                   </div>
                 </div>
               </div>
@@ -141,19 +152,6 @@ const Contact = () => {
                   <div className="form-group">
                     <label htmlFor="email">Email</label>
                     <input type="email" id="email" placeholder="your@email.com" value={formData.email} onChange={handleChange} required />
-                  </div>
-                  
-                  <div className="form-group">
-                    <label htmlFor="subject">Subject</label>
-                    <select id="subject" value={formData.subject} onChange={handleChange} required>
-                      <option value="">Select a topic</option>
-                      <option value="question">General Question</option>
-                      <option value="materials">Materials Request</option>
-                      <option value="translation">Translation Inquiry</option>
-                      <option value="partnership">Partnership</option>
-                      <option value="prayer">Prayer Request</option>
-                      <option value="other">Other</option>
-                    </select>
                   </div>
                   
                   <div className="form-group">
@@ -197,28 +195,37 @@ const Contact = () => {
             <div
               id="thank-you-letter-content"
               className="thank-you-letter-content"
+              style={{ '--letter-height': `${letterHeight}px` }}
               inert={!letterOpen}
               aria-hidden={!letterOpen}
             >
               <div className="thank-you-letter-sheet">
-                <div className="thank-you-letter-inner">
+                <div className="thank-you-letter-inner" ref={letterInnerRef}>
             <div className="thank-you-letter-body">
-              <p>I hope you enjoy our site.</p>
-              <p>Our simple purpose is to help you understand the truth of God's Word amid the confusion and deception in Christianity today. There is a spiritual battle going on, and each of us is part of it. Your eternal destiny matters.</p>
-              <p>If you haven't been saved, I hope these materials help you understand that “now is the day of salvation” (2 Corinthians 6:2, KJV), and that you will turn to Jesus Christ and call upon Him to be saved (Romans 10:13, KJV).</p>
-              <p>Jesus said, “Go ye therefore, and teach all nations” (Matthew 28:19, KJV). I hope you will tell someone about His saving grace:</p>
+              <p className="thank-you-letter-lead">I hope you enjoy our site.</p>
+              <p>Our simple purpose is to <strong>help you understand the truth of God's Word</strong> amid the confusion and deception in Christianity today. There is a spiritual battle going on, and each of us is part of it. <strong>Your eternal destiny matters.</strong></p>
+              <p>If you haven't been saved, I hope these materials help you understand that <em className="thank-you-letter-scripture">“now is the day of salvation”</em> (2 Corinthians 6:2, KJV), and that you will <strong>turn to Jesus Christ and call upon Him to be saved</strong> (Romans 10:13, KJV).</p>
+              <p>Jesus said, <em className="thank-you-letter-scripture">“Go ye therefore, and teach all nations”</em> (Matthew 28:19, KJV). I hope you will tell someone about His saving grace:</p>
 
               <blockquote>
                 <p>“For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.”</p>
                 <cite>Ephesians 2:8–9 (KJV)</cite>
               </blockquote>
 
-              <p>And His gift of eternal life: “For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord” (Romans 6:23, KJV).</p>
-              <p>Jesus Christ said, “I am the way, the truth, and the life: no man cometh unto the Father, but by me” (John 14:6, KJV).</p>
+              <p>And His gift of eternal life:</p>
+              <blockquote>
+                <p>“For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord”</p>
+                <cite>Romans 6:23 (KJV)</cite>
+              </blockquote>
+              <p>Jesus Christ said,</p>
+              <blockquote>
+                <p>“I am the way, the truth, and the life: no man cometh unto the Father, but by me”</p>
+                <cite>John 14:6 (KJV)</cite>
+              </blockquote>
               <p>Please take time to read the materials available here and search the Scriptures for yourself, as the Bereans did:</p>
 
               <blockquote>
-                <p>“And the brethren immediately sent away Paul and Silas by night unto Berea: who coming thither went into the synagogue of the Jews. These were more noble than those in Thessalonica, in that they received the word with all readiness of mind, and searched the scriptures daily, whether those things were so. Therefore many of them believed; also of honourable women which were Greeks, and of men, not a few.”</p>
+                <p>“And the brethren immediately sent away Paul and Silas by night unto Berea: who coming thither went into the synagogue of the Jews. These were more noble than those in Thessalonica, in that they received the word with all readiness of mind, and <strong>searched the scriptures daily, whether those things were so.</strong> Therefore many of them believed; also of honourable women which were Greeks, and of men, not a few.”</p>
                 <cite>Acts 17:10–12 (KJV)</cite>
               </blockquote>
             </div>

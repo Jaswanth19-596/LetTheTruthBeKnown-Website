@@ -88,7 +88,7 @@ const Home = () => {
 
         <div className="home-hero-content">
           {/* Main hook */}
-          <h1 className="home-hero-title">
+          <h1 id="home-title" className="home-hero-title" tabIndex={-1}>
             Seeking the
             <span className="home-hero-title-highlight"> Truth?</span>
           </h1>

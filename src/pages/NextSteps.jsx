@@ -35,15 +35,15 @@ const NextSteps = () => {
     },
     {
       title: 'Find a Church',
-      desc: 'Join a Bible-believing church where you can grow, learn, and fellowship with other Christians.',
+      desc: 'Join a Bible-believing, and God-honoring Church where you can grow, learn, and fellowship with other Christians.',
     },
     {
       title: 'Get Baptized',
-      desc: 'Baptism is your public declaration of faith in Jesus Christ. It symbolizes your old life dying and new life beginning.',
+      desc: 'Baptism is your public declaration of faith in Jesus Christ. It symbolizes His Death, Burial and Resurrection and the death of your old life and the beginning of your new life in Christ.',
     },
     {
       title: 'Share Your Faith',
-      desc: 'Tell others what Jesus has done for you! Your testimony is powerful and can lead others to Christ.',
+      desc: 'Tell others what Jesus has done for you! Your testimony is powerful and the Bible and Gospel tracts can help you lead others to Christ.',
       actionUrl: '/gospel-tracts',
       actionLabel: 'Explore gospel tracts',
     },

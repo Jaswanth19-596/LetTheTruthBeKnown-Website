@@ -34,7 +34,24 @@ graph TD
 
 ## Key State Ownership
 - **Quiz State (`SeekingTruth.jsx` / `SalvationQuiz.jsx`)**: Owned locally within the specific page components. Uses `useState` to track current step, answers, and analysis. This lives locally because the state is ephemeral and only relevant to the active user session within that specific component flow.
-- **Intro Screen State (`App.jsx`)**: Owned in the root `App` component and persisted via `sessionStorage` (`introShown`). It ensures the introductory cinematic animation only plays once per session.
+- **Intro Screen State (`App.jsx`)**: Owned in the root `App` component and persisted via `sessionStorage` (`introShown`). The cinematic plays on initial unfragmented Home entry only, once per tab session when storage is available. Interior routes and Home section links bypass it. Storage failures do not prevent entry. While it plays, the underlying app is inert and body scrolling is locked; completion restores Home's top position and focuses its heading after React removes inert. The Home hero precedes the Gospel video. Intro audio fades over the final five seconds; its remaining volume tapers over the full 1.5-second visual handoff, including Skip/error completion, then stops. It does not continue playing on Home.
+
+## Gospel detail updates (December 7, 2026)
+- `/seeking-truth` places Gospel Tracts between How do I respond? and God’s promise, linking to God’s Simple Plan of Salvation and STOP Tracts in that order. `/gospel-tracts` ends with Forward to STOP tracts.
+- `/stop-tracts` explains the supplied pamphlet print order (4/1 outside, 2/3 inside). Hosted file mappings remain unchanged; Read, Download, and Original print layout currently resolve to the same CloudFront asset.
+- Contact ministry and Next Steps baptism/church/sharing descriptions use the supplied replacement text. No backend, schema, asset-key, or endpoint changes.
+- Eternal Security's hosted PDF and the two colored Study Guide covers remain asset follow-ups; see `site-review-december-7-2026.md` for verified local findings and exact locations.
+
+### Peter Morris thank-you letter typography
+- The scroll reveal animates a single measured content height over 1.8 seconds, with the bottom roll attached to that same boundary. Text stays fully opaque and stationary on the paper as the boundary uncovers it; fractional grid sizing must not create a second clipping edge that trails the roll. `Contact.jsx` observes the inner manuscript with `ResizeObserver` so font loading and mobile wrapping update the natural height. Opening/closing can reverse mid-transition, closed content stays inert, and reduced-motion preferences disable the transition.
+- Timing update validation: lint, production build, and whitespace checks pass. Live animation verification remains pending: Chrome remote debugging was unavailable and the local preview server was denied socket binding (`EPERM`). Vite also warns that the installed Node 22.5.1 is below its supported version, although the build succeeds.
+- The expandable personal letter on `/contact` uses Lora for body copy and Cinzel for Peter's signature. A larger opening line and selective semantic `strong` emphasis distinguish the main purpose, salvation invitation, and Scripture study encouragement from regular text.
+- Short inline quotations use italic Lora. Ephesians 2:8–9, Romans 6:23, John 14:6, and Acts 17:10–12 use content-sized blockquotes with larger italic text, gold rules, and smaller bold references. The letter retains its existing message and open/close behavior, with responsive font sizes and no fixed reading height.
+
+### Homepage introduction typography
+- In God’s Will and His Promise, both Scripture disclosures (Genesis 1:31 and John/Romans) open by default using native `details open`; readers can still collapse them. The full welcome and purpose disclosure remains closed by default.
+- At the user's request, the Introduction and God’s Will and His Promise typography was restored to its original appearance: removed the added bold/italic emphasis and restored the original paragraph, lead, quotation, summary, and citation styles. Scripture disclosures still open by default. Peter Morris's Contact-page letter styling is separate and retains its emphasis.
+- Validation: lint, production build, and whitespace checks pass. Visual browser verification remains pending because the local preview server is blocked by this environment's socket restrictions.
 
 ## Topic-based Bible FAQs (October 15, 2026)
 - `/faqs` renders `src/data/faqs.json`: 36 canonical topics and 47 distinct questions from the supplied FAQ manuscript. Two additional index aliases cover false religions/churches and spiritual battle, bringing the index to all 38 source headings.
@@ -65,3 +82,6 @@ Run `npm run dev` from the project root, then open `http://localhost:5173/books`
 - Verified `/books` in the running localhost browser: both book titles, both loaded covers, and PDF actions render. Opened Pastor, confirmed its Books link targets `/books`, and clicked it successfully.
 - Verified the corrected First Timothy cover directly through CloudFront; the browser displayed the actual image (1686 × 1275). The earlier environment/network limitation above describes the initial checks, not this successful browser verification.
 - Lint, production build, and whitespace checks pass. Vite reports that the installed Node 22.5.1 is below its supported range, although this build succeeds.
+
+### Contact form simplification (December 7, 2026)
+- Removed the Subject dropdown, its required validation, and subject state/payload field. The form now collects Name, Email, and Message; outgoing email uses the fixed subject “New Gospel Site Contact Message.” The delivery endpoint and rate limiting are unchanged.

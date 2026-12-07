@@ -70,7 +70,7 @@ export default function WelcomeMessage() {
             “So God created man in his own image, in the image of God created he
             him; male and female created he them.” <cite>Genesis 1:27</cite>
           </blockquote>
-          <details className="welcome-details">
+          <details className="welcome-details" open>
             <summary>More Scripture: Genesis 1:31</summary>
             <blockquote>
               “And God saw every thing that he had made, and, behold, it was
@@ -94,7 +94,7 @@ export default function WelcomeMessage() {
             Repentance is a change of mind to believing and receiving Jesus
             Christ as your personal Saviour.
           </p>
-          <details className="welcome-details">
+          <details className="welcome-details" open>
             <summary>Read John 1:12 and Romans 10:10–13</summary>
             <blockquote>
               “But as many as received him, to them gave he power to become the

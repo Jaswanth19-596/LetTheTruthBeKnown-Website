@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -23,23 +23,39 @@ import Give from './pages/Give';
 import './styles/index.css';
 
 function App() {
-  // Check if intro has already been shown this session
+  // Keep intentional deep links intact; the cinematic introduces Home only.
   const [showIntro, setShowIntro] = useState(() => {
-    const introShown = sessionStorage.getItem('introShown');
-    return !introShown;
+    if (window.location.pathname !== '/' || window.location.hash) return false;
+    try {
+      return !sessionStorage.getItem('introShown');
+    } catch {
+      return true;
+    }
   });
 
   const handleIntroComplete = () => {
-    sessionStorage.setItem('introShown', 'true');
+    try {
+      sessionStorage.setItem('introShown', 'true');
+    } catch {
+      // The intro still completes when browser storage is unavailable.
+    }
     setShowIntro(false);
   };
+
+  useEffect(() => {
+    if (!showIntro && window.location.pathname === '/' && !window.location.hash) {
+      // Wait for React to remove inert before moving keyboard focus to Home.
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.getElementById('home-title')?.focus({ preventScroll: true });
+    }
+  }, [showIntro]);
 
   return (
     <RateLimitProvider>
       {showIntro && <IntroScreen onComplete={handleIntroComplete} />}
       <Router>
         <ScrollToTop />
-        <div className="app">
+        <div className="app" inert={showIntro}>
           {/* Skip Navigation Link for Keyboard Accessibility */}
           <a href="#main-content" className="skip-link">
             Skip to main content
