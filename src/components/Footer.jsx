@@ -16,6 +16,7 @@ const Footer = () => {
     { to: '/about', label: 'About Us' },
     { to: '/faqs', label: 'FAQs' },
     { to: '/contact', label: 'Contact Us' },
+    { to: '/contact#thank-you', label: 'Thank You for Visiting' },
     { to: '/give', label: 'Give to the Ministry' },
     { to: '/about#acknowledgements', label: 'Acknowledgements' },
   ];

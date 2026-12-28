@@ -124,6 +124,16 @@ const Home = () => {
         </div>
       </section>
 
+      <nav className="home-contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#gospel-message">The Gospel Message</a></li>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#resources">Our Resources</a></li>
+          <li><Link to="/contact#thank-you">Thank You for Visiting</Link></li>
+        </ul>
+      </nav>
+
       <section
         className="gospel-feature"
         id="gospel-message"
@@ -147,7 +157,7 @@ const Home = () => {
       <WelcomeMessage />
 
       {/* ── STREAMS ── */}
-      <section className="home-streams">
+      <section className="home-streams" id="resources">
         <div className="home-streams-inner">
           <h2 className="streams-title">Our Resources</h2>
           <p className="streams-label">

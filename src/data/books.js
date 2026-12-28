@@ -32,6 +32,7 @@ export const additionalBooks = [
     {
         id: 'starting-a-church',
         title: 'Starting a Church',
+        author: 'Rick Martin',
         image: getAssetUrl('downloads/books/covers/starting_church_cover.jpg'),
         pdf: getAssetUrl('downloads/books/StartingChurch_entire.pdf'),
     },

@@ -73,3 +73,11 @@
 
 - The current `src/config/assets.js` sends PDF links to CloudFront. The local A4 PDFs added earlier remain in `public/downloads/a4`, but the former `src/config/resourceEditions.json` routing was removed in the UI redesign. The September 13 local-fallback note above records that earlier implementation, not the current link behavior.
 - The commit introducing those PDFs made the first push about 213 MiB. Two attempts ended with `curl 55 Send failure: Broken pipe`; GitHub's `main` branch had not advanced despite Git printing “Everything up-to-date.” A one-time `git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push origin main` completed the upload. Verify an interrupted push against the remote branch before assuming it succeeded.
+
+## December 28, 2026 — Chronological STOP reading and accessible ministry navigation
+
+- STOP reading editions now use the shared CloudFront asset helper and the user-specified `downloads/stop_tracts/single_page_stoptracks/` prefix, restoring the CloudFront-only download convention. Preserve the uploaded source filenames; keep the six existing print URLs unchanged. Farsi has no separate print edition. At the user’s request, only the code paths were changed without accessing AWS; live delivery verification is pending.
+- The final missionary note remains on Contact and is reachable directly through a stable open-letter fragment from Home Contents and the site-wide footer. The existing manuscript and Gospel route are reused rather than duplicated.
+- Full-screen introductory media must not make the site inaccessible if autoplay or buffering stalls. The existing poster and watchdog allow visitors to reach Home without requiring a playback event.
+
+- Corrected the folder spelling to `single_page_stoptracks` exactly as shown in the S3 object-list screenshot; the previous `single_page_stoptracts` spelling was incorrect and returned AccessDenied.

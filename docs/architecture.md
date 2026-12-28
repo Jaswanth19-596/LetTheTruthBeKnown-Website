@@ -85,3 +85,17 @@ Run `npm run dev` from the project root, then open `http://localhost:5173/books`
 
 ### Contact form simplification (December 7, 2026)
 - Removed the Subject dropdown, its required validation, and subject state/payload field. The form now collects Name, Email, and Message; outgoing email uses the fixed subject “New Gospel Site Contact Message.” The delivery endpoint and rate limiting are unchanged.
+
+## Ministry review follow-up (December 28, 2026)
+
+- STOP Tracts uses separate CloudFront URLs for reading and printing. Read PDF and Download PDF link to the seven chronological reading editions in `downloads/stop_tracts/single_page_stoptracks/`. The six original print layouts retain their unchanged CloudFront object keys and PDF access limiter. Farsi has only a reading edition. All PDF links use the existing CloudFront helper; the local copies are retained as source assets, not served by the catalog.
+- Homepage Contents links to the Gospel video, Introduction, Our Resources, and Thank You for Visiting. The footer also links to `/contact#thank-you`; that fragment scrolls to and opens the letter, including subsequent navigation to the same fragment. The letter retains its single-boundary parchment reveal and includes the requested missionary byline, past-tense greeting, birth/salvation dates, and a link to the Gospel.
+- Contact displays the already-correct .org addresses as clickable email and HTTPS links. Existing Formsubmit delivery routing is unchanged; DNS, site availability and mailbox delivery still require verification.
+- Starting a Church now includes Rick Martin in the existing author metadata.
+- Intro uses the existing poster image while the video loads and a ten-second no-progress watchdog to begin the standard 1.5-second handoff if playback stalls or is blocked. The change mitigates a potential blank/stuck iOS intro; the reported device issue remains unverified. No new media or persistence changes.
+- Pending: verified AWS reading URLs for all STOP editions and a separate Farsi print source/URL; YouTube owner must confirm the documentary privacy/embedding settings or supply a publicly viewable link. No change to the documentary ID. See [the December 28 review](site-review-december-28-2026.md) for validation details.
+
+### Farsi STOP reading edition follow-up
+- The supplied `public/downloads/a4/stop_tracts/farsi.pdf` is already four sequential, portrait A4 pages; it is byte-identical to `docs/stop-track-farsi.pdf`. Rendered all four pages and confirmed the cover, numbered sections 1–2, numbered sections 3–4, and closing panel. Do not apply the two-spread splitting script to this source. No file conversion or modification is required. The user supplied the upload folder and requested that its reading URL be wired without AWS access. No Farsi print-layout source has been supplied.
+
+- AWS destination confirmed by the user’s seven-object S3 screenshot: `downloads/stop_tracts/single_page_stoptracks/`. The prior URLs used the misspelled folder `single_page_stoptracts` (with a t), returning AccessDenied. All seven keys now exactly match the screenshot, including the folder spelling with a k. No AWS access was attempted after the code-only request. Live CloudFront delivery verification remains pending.

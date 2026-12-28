@@ -16,8 +16,10 @@ Stream-First architecture where users are routed into three streams (Unsaved, Ne
 - Never close a task without updating the necessary file in the docs folder : Causes the single source of truth graph to desync.
 
 - Never cap FAQ answer height: long manuscript answers and Scripture references must remain fully readable on mobile and desktop. Use native disclosures or content-sized panels.
+- Full-screen media intros must have a nonblank poster and a bounded no-progress fallback; never depend solely on video end/error events to unlock the application.
+- Keep parchment roll movement and text clipping on the same animated boundary; do not separately delay or fade in the manuscript after opening.
 
-- Preserve exact AWS object filenames and letter casing when wiring assets; verify delivery URLs rather than inferring filenames from book titles.
+- Preserve exact AWS object folder names, filenames and letter casing when wiring assets; verify delivery URLs rather than inferring filenames from book titles.
 
 ## 5. Conventions
 - Naming: `PascalCase.jsx` with co-located `PascalCase.css`.

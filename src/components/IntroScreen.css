@@ -5,7 +5,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: var(--text-primary);
+  background: var(--bg-primary) url("/intro_image.jpeg") center / cover no-repeat;
   z-index: 10000;
   display: flex;
   flex-direction: column;

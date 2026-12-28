@@ -586,3 +586,40 @@
   -webkit-text-fill-color: currentColor;
   color: var(--contact-ink);
 }
+
+#thank-you {
+  scroll-margin-top: 100px;
+}
+
+.method-details a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.thank-you-letter-byline {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--gold);
+}
+
+.thank-you-letter-byline p {
+  margin: 0;
+}
+
+.thank-you-letter-byline .thank-you-letter-name {
+  font: 700 var(--font-size-xl) var(--font-family-heading);
+  color: var(--text-primary);
+  margin: var(--spacing-xs) 0;
+}
+
+.thank-you-letter-gospel {
+  margin-top: var(--spacing-xl);
+  text-align: center;
+}
+
+.thank-you-letter-gospel a {
+  white-space: normal;
+}

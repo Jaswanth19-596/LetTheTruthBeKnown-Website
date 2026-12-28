@@ -1,0 +1,19 @@
+# Ministry site review — December 28, 2026
+
+| Request | Outcome |
+| --- | --- |
+| STOP reading order | Read/Download use CloudFront reading editions for English, Swahili, Luo, Kalenjin, Kisii, Maasai and Farsi under the user-provided single_page_stoptracks folder. Their generation script splits the original in the requested order: top right, bottom left, bottom right, top left. The original print links stay unchanged. |
+| Farsi STOP | Reading PDF supplied at `public/downloads/a4/stop_tracts/farsi.pdf`; byte-identical to `docs/stop-track-farsi.pdf`. All four portrait A4 pages were rendered and visually checked: cover, numbered sections 1–2, numbered sections 3–4, and closing/back page. Already sequential; no cropping or conversion necessary. Ready for upload as `downloads/stop_tracts/single_page_stoptracks/farsi.pdf` (user-supplied folder; verify object name and access). Farsi is included in the catalog using the supplied AWS prefix; live verification is pending. A separate Farsi print-layout source has not been supplied. |
+| Starting a Church | Added Rick Martin as author. |
+| Peter Morris video | Pending YouTube owner action. Current embed and watch link use video ID ATmIOERW--c. The owner should check video visibility (Public or Unlisted), embedding and any age/account restrictions, then test logged out. The live video could not be retrieved in this environment; no privacy settings were changed. |
+| Thank You for Visiting | Home Contents and the global footer link to the letter and automatically open it. Added the requested byline, “enjoyed,” the two dates, and a direct Gospel reading link. |
+| Contact addresses | Already correctly spelled in source. Added clickable mailto and HTTPS links. Website resolving and email delivery are unverified; local DNS/HTTP and external retrieval attempts were blocked/unavailable. Formsubmit recipient is unchanged. |
+| Intermittent black iPhone/iPad screen | Added an intro poster and stalled-playback fallback. The user's report is not reproduced; test on Melody's actual devices before concluding the cause. |
+
+Validation: all six existing reading PDFs have four A4 pages; the English edition was visually inspected in page order. The production build includes the exact local PDF assets. Lint, build and whitespace checks passed. Live preview could not start because the managed environment forbids local socket binding (EPERM). Vite warns that the installed Node 22.5.1 is below the supported 22.12+ or 20.19+ range. No deployment, DNS changes, email test submission or YouTube settings changes were performed.
+
+## AWS reading-edition folder follow-up
+
+The user supplied the S3 destination `s3://letthetruthbeknown/downloads/stop_tracts/single_page_stoptracks/`. Based on the existing local filenames, the intended reading object names are english.pdf, swahili.pdf, luo.pdf, kalenjin.pdf, kisii.pdf, maasai.pdf and farsi.pdf. The earlier upload screen did not show the completed object listing. CloudFront returned XML AccessDenied for the previously misspelled prefix `single_page_stoptracts/`. The subsequent screenshot confirms all seven object names in the actual `single_page_stoptracks/` folder. Corrected all seven reading URLs to match that spelling. The shell previously could not resolve the CDN hostname; no new AWS access or live verification was performed. Do not change bucket access permissions merely to resolve this; use the existing CloudFront origin access configuration.
+
+Following the user’s explicit code-only request, the catalog has now been updated to the supplied prefix and exact local filenames. Farsi is included in the selector and has Read/Download actions only. No AWS access or changes were attempted in this follow-up, and live delivery remains unverified. The original six print object keys are unchanged.

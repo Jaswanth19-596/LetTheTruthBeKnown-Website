@@ -1,13 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
-import { useScrollReveal } from '../hooks/useAnimations';
+import { Link, useLocation } from 'react-router-dom';
 import { useRateLimit } from '../context/RateLimitContext';
+import { useScrollReveal } from '../hooks/useAnimations';
 import './Contact.css';
 
 const Contact = () => {
   useScrollReveal();
   const { checkAndRegister } = useRateLimit();
 
-  const [letterOpen, setLetterOpen] = useState(false);
+  const location = useLocation();
+  const [letterOpen, setLetterOpen] = useState(() => location.hash === '#thank-you');
+  const [previousLocation, setPreviousLocation] = useState(location);
+  if (location !== previousLocation) {
+    setPreviousLocation(location);
+    if (location.hash === '#thank-you') setLetterOpen(true);
+  }
+  useEffect(() => {
+    if (location.hash === '#thank-you') {
+      document.getElementById('thank-you')?.scrollIntoView();
+    }
+  }, [location]);
+
   const letterInnerRef = useRef(null);
   const [letterHeight, setLetterHeight] = useState(0);
 
@@ -17,6 +30,10 @@ const Contact = () => {
     // Font loading and responsive wrapping can both change its natural height.
     const measureLetter = () => setLetterHeight(inner.getBoundingClientRect().height);
     measureLetter();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measureLetter);
+      return () => window.removeEventListener('resize', measureLetter);
+    }
     const observer = new ResizeObserver(measureLetter);
     observer.observe(inner);
     return () => observer.disconnect();
@@ -98,14 +115,14 @@ const Contact = () => {
                 <div className="contact-method">
                   <div className="method-details">
                     <h4>Email</h4>
-                    <p>info@letthetruthbeknown.org</p>
+                    <p><a href="mailto:info@letthetruthbeknown.org">info@letthetruthbeknown.org</a></p>
                   </div>
                 </div>
                 
                 <div className="contact-method">
                   <div className="method-details">
                     <h4>Website</h4>
-                    <p>www.letthetruthbeknown.org</p>
+                    <p><a href="https://www.letthetruthbeknown.org">www.letthetruthbeknown.org</a></p>
                   </div>
                 </div>
 
@@ -171,7 +188,7 @@ const Contact = () => {
 
 
       {/* A personal letter from Peter */}
-      <section className="thank-you-section section" aria-labelledby="thank-you-heading">
+      <section id="thank-you" className="thank-you-section section" aria-labelledby="thank-you-heading">
         <div className="container">
           <article
             className={`thank-you-letter${letterOpen ? ' is-open' : ''}`}
@@ -187,7 +204,7 @@ const Contact = () => {
                 >
                   Thank you for visiting
                   <span className="thank-you-letter-hint">
-                    {letterOpen ? 'A personal note from Peter Morris' : 'Open a personal note from Peter Morris'}
+                    {letterOpen ? 'Roll up letter' : 'Open a personal note from Peter Morris'}
                   </span>
                 </button>
               </h2>
@@ -202,7 +219,12 @@ const Contact = () => {
               <div className="thank-you-letter-sheet">
                 <div className="thank-you-letter-inner" ref={letterInnerRef}>
             <div className="thank-you-letter-body">
-              <p className="thank-you-letter-lead">I hope you enjoy our site.</p>
+              <header className="thank-you-letter-byline">
+                <p>A personal note from</p>
+                <p className="thank-you-letter-name">Peter Morris</p>
+                <p>Missionary to Kenya, East Africa.</p>
+              </header>
+              <p className="thank-you-letter-lead">I hope you enjoyed our site.</p>
               <p>Our simple purpose is to <strong>help you understand the truth of God's Word</strong> amid the confusion and deception in Christianity today. There is a spiritual battle going on, and each of us is part of it. <strong>Your eternal destiny matters.</strong></p>
               <p>If you haven't been saved, I hope these materials help you understand that <em className="thank-you-letter-scripture">“now is the day of salvation”</em> (2 Corinthians 6:2, KJV), and that you will <strong>turn to Jesus Christ and call upon Him to be saved</strong> (Romans 10:13, KJV).</p>
               <p>Jesus said, <em className="thank-you-letter-scripture">“Go ye therefore, and teach all nations”</em> (Matthew 28:19, KJV). I hope you will tell someone about His saving grace:</p>
@@ -235,7 +257,12 @@ const Contact = () => {
               <p>In His service,</p>
               <p className="thank-you-letter-name">Peter Morris</p>
               <p className="thank-you-letter-role">Missionary</p>
+              <p className="thank-you-letter-role">Born October 25, 1954</p>
+              <p className="thank-you-letter-role">Saved October 31, 1991</p>
             </footer>
+            <div className="thank-you-letter-gospel">
+              <Link to="/seeking-truth" className="btn btn-primary">Read and understand the Gospel</Link>
+            </div>
                   <button
                     type="button"
                     className="thank-you-letter-close"

@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useRateLimit } from '../context/RateLimitContext';
 import { getAssetUrl, getOriginalAssetUrl } from '../config/assets';
 import './TractLibrary.css';
@@ -16,50 +16,66 @@ const StopTracts = () => {
     { id: 'kalenjin', name: 'Kalenjin', code: 'KA' },
     { id: 'kisii', name: 'Kisii', code: 'KI' },
     { id: 'maasai', name: 'Maasai', code: 'MA' },
+    { id: 'farsi', name: 'Farsi', code: 'FA' },
   ];
 
+  // CloudFront reading editions use the uploaded single-page folder; print originals retain their keys.
   const tracts = [
     {
       id: 1,
       language: 'english',
       title: 'STOP Tract - English',
       description: 'A direct Gospel message in English.',
-      pdf: getAssetUrl('downloads/stop_tracts/english.pdf'),
+      pdf: getAssetUrl('downloads/stop_tracts/single_page_stoptracks/english.pdf'),
+      printPdf: getOriginalAssetUrl('downloads/stop_tracts/english.pdf'),
     },
     {
       id: 2,
       language: 'swahili',
       title: 'STOP Tract - Swahili',
       description: 'Kiswahili version.',
-      pdf: getAssetUrl('downloads/stop_tracts/swahili.pdf'),
+      pdf: getAssetUrl('downloads/stop_tracts/single_page_stoptracks/swahili.pdf'),
+      printPdf: getOriginalAssetUrl('downloads/stop_tracts/swahili.pdf'),
     },
     {
       id: 3,
       language: 'luo',
       title: 'STOP Tract - Luo',
       description: 'Luo language version.',
-      pdf: getAssetUrl('downloads/stop_tracts/luo.pdf'),
+      pdf: getAssetUrl('downloads/stop_tracts/single_page_stoptracks/luo.pdf'),
+      printPdf: getOriginalAssetUrl('downloads/stop_tracts/luo.pdf'),
     },
     {
       id: 4,
       language: 'kalenjin',
       title: 'STOP Tract - Kalenjin',
       description: 'Kalenjin version.',
-      pdf: getAssetUrl('downloads/stop_tracts/kalenjin.pdf'),
+      pdf: getAssetUrl('downloads/stop_tracts/single_page_stoptracks/kalenjin.pdf'),
+      printPdf: getOriginalAssetUrl('downloads/stop_tracts/kalenjin.pdf'),
     },
     {
       id: 5,
       language: 'kisii',
       title: 'STOP Tract - Kisii',
       description: 'Kisii version.',
-      pdf: getAssetUrl('downloads/stop_tracts/kisii.pdf'),
+      pdf: getAssetUrl('downloads/stop_tracts/single_page_stoptracks/kisii.pdf'),
+      printPdf: getOriginalAssetUrl('downloads/stop_tracts/kisii.pdf'),
     },
     {
       id: 6,
       language: 'maasai',
       title: 'STOP Tract - Maasai',
       description: 'Maasai version.',
-      pdf: getAssetUrl('downloads/stop_tracts/maasai.pdf'),
+      pdf: getAssetUrl('downloads/stop_tracts/single_page_stoptracks/maasai.pdf'),
+      printPdf: getOriginalAssetUrl('downloads/stop_tracts/maasai.pdf'),
+    },
+    {
+      id: 7,
+      language: 'farsi',
+      title: 'STOP Tract - Farsi',
+      description: 'Farsi (Persian) version.',
+      pdf: getAssetUrl('downloads/stop_tracts/single_page_stoptracks/farsi.pdf'),
+      printPdf: null,
     },
   ];
 
@@ -97,10 +113,10 @@ const StopTracts = () => {
           share.
         </p>
         <p>
-          These STOP tracts are shown in print format for printing a double-sided
-          pamphlet. They show, from left to right, page 4 and page 1, then below,
-          from left to right, page 2 and page 3. Start with page 1 and finish with
-          page 4.
+          Read PDF and Download PDF present the four pages in reading order:
+          page 1, 2, 3 and 4 (front, inside left, inside right, back). For
+          double-sided pamphlet printing, choose Original print layout where available; this
+          preserves the original 4–1 and 2–3 arrangement.
         </p>
       </header>
 
@@ -163,32 +179,23 @@ const StopTracts = () => {
                   >
                     Download PDF
                   </a>
-                  <a
-                    className="tract-download tract-print"
-                    href={getOriginalAssetUrl(
-                      `downloads/stop_tracts/${tract.language}.pdf`,
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Original ${language} print layout (PDF, opens in a new tab)`}
-                  >
-                    Original print layout
-                  </a>
+                  {tract.printPdf && (
+                    <a
+                      className="tract-download tract-print"
+                      href={tract.printPdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={checkPdfAccess}
+                      aria-label={`Original ${language} print layout (PDF, opens in a new tab)`}
+                    >
+                      Original print layout
+                    </a>
+                  )}
                 </div>
               </li>
             );
           })}
         </ul>
-
-        {/* <section className="tract-guidance" aria-labelledby="stop-guidance-title">
-          <h2 id="stop-guidance-title">Sharing these tracts</h2>
-          <p>The bold STOP sign and short message are designed to start conversations about sin, judgment, and the need for a Saviour. Read together on a phone or share a printed copy.</p>
-          <h3>Reading on your phone</h3>
-          <p>Read PDF and Download PDF use the same four-page reading edition: front cover, pages 2 and 3, then the back.</p>
-          <h3>Printing a booklet</h3>
-          <p>Choose “Original print layout” for two landscape A4 sheets. Print double-sided, flip on the short edge, and fold in half. Test one copy before printing a batch.</p>
-          <p>For printing permission or help, <Link to="/contact">contact us</Link>.</p>
-        </section> */}
       </section>
     </div>
   );

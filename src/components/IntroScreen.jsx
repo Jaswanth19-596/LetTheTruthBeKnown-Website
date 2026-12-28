@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import './IntroScreen.css';
 
 function IntroScreen({ onComplete }) {
@@ -22,7 +22,7 @@ function IntroScreen({ onComplete }) {
     };
   }, []);
 
-  const handleTransition = () => {
+  const handleTransition = useCallback(() => {
     if (finishingRef.current) return;
     finishingRef.current = true;
     setIsFading(true);
@@ -44,7 +44,25 @@ function IntroScreen({ onComplete }) {
       videoRef.current?.pause();
       onComplete();
     }, 1500);
-  };
+  }, [onComplete]);
+
+  // iOS autoplay or buffering may stall without dispatching a media error.
+  // Never leave the full-screen intro trapping the visitor in that case.
+  useEffect(() => {
+    let lastTime = videoRef.current?.currentTime ?? 0;
+    let lastProgress = performance.now();
+    const watchdog = setInterval(() => {
+      if (finishingRef.current) return;
+      const currentTime = videoRef.current?.currentTime ?? 0;
+      if (currentTime !== lastTime) {
+        lastTime = currentTime;
+        lastProgress = performance.now();
+      } else if (performance.now() - lastProgress >= 10000) {
+        handleTransition();
+      }
+    }, 1000);
+    return () => clearInterval(watchdog);
+  }, [handleTransition]);
 
   const updateProgress = () => {
     const video = videoRef.current;
@@ -89,9 +107,18 @@ function IntroScreen({ onComplete }) {
         <video 
           ref={videoRef}
           className="intro-video"
+          poster="/intro_image.jpeg"
           autoPlay
           muted
-          onLoadedMetadata={() => { videoRef.current.playbackRate = videoRef.current.duration / 70; }}
+          onLoadedMetadata={() => {
+            const video = videoRef.current;
+            if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return;
+            try {
+              video.playbackRate = video.duration / 70;
+            } catch {
+              // Some mobile browsers reject playback-rate changes.
+            }
+          }}
           onTimeUpdate={updateProgress}
           onEnded={handleTransition}
           onError={handleTransition}
